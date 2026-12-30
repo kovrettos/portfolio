@@ -188,18 +188,6 @@
             box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04);
         }
 
-        /* Fullscreen Modal for Shift Tracker */
-        .tracker-fullscreen {
-            position: fixed !important;
-            inset: 12px !important;
-            z-index: 60 !important;
-            overflow-y: auto !important;
-            background: #141414 !important;
-            border: 1px solid #404040 !important;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95) !important;
-            border-radius: 20px !important;
-        }
-
         /* Print Styling for CV PDF Export */
         @media print {
             body {
@@ -243,7 +231,6 @@
         <div id="ambient-grid"></div>
         <div id="orb-1" class="ambient-orb"></div>
         <div id="orb-2" class="ambient-orb"></div>
-        <!-- Subtle Geometric SVG Accents -->
         <svg id="ambient-svg" class="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -346,12 +333,10 @@
                     Ανοιχτός σε συνεργασίες & νέες προκλήσεις
                 </div>
 
-                <!-- Highlighted Kostas inside Konstantinos -->
+                <!-- Highlighted Kostas inside Konstantinos + solid white Vrettos -->
                 <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
-                    <span class="text-white">Ko</span><span class="text-white/15">n</span><span class="text-white">st</span><span class="text-white">a</span><span class="text-white/15">ntino</span><span class="text-white">s</span><br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-300 to-neutral-500">
-                        Vrettos
-                    </span>
+                    <span class="text-white">Ko</span><span class="text-white/45">n</span><span class="text-white">st</span><span class="text-white">a</span><span class="text-white/45">ntino</span><span class="text-white">s</span><br>
+                    <span class="text-white">Vrettos</span>
                 </h1>
 
                 <p class="text-base sm:text-xl text-neutral-400 max-w-2xl leading-relaxed font-light">
@@ -371,14 +356,14 @@
                 </div>
             </div>
 
-            <!-- Highlight Stats Strip (3 columns, removed 40%) -->
+            <!-- Highlight Stats Strip (3 columns) -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 pb-8">
                 <div class="portfolio-card rounded-2xl p-5 sm:p-6">
                     <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">8+</div>
                     <div class="text-xs sm:text-sm text-neutral-400 mt-1.5">Χρόνια Εμπειρίας</div>
                 </div>
                 <div class="portfolio-card rounded-2xl p-5 sm:p-6">
-                    <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">8</div>
+                    <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">9</div>
                     <div class="text-xs sm:text-sm text-neutral-400 mt-1.5">Εταιρείες & Συνεργασίες</div>
                 </div>
                 <div class="portfolio-card rounded-2xl p-5 sm:p-6">
@@ -391,10 +376,10 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6">
                 <button onclick="switchTab('projects')" class="portfolio-card rounded-2xl p-6 text-left group">
                     <div class="w-10 h-10 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-colors">
-                        <i data-lucide="clock" class="w-5 h-5"></i>
+                        <i data-lucide="layers" class="w-5 h-5"></i>
                     </div>
-                    <h3 class="text-base font-semibold text-white">Daily Shift Tracker 2.0</h3>
-                    <p class="text-sm text-neutral-400 mt-1.5">Δοκιμάστε απευθείας την ενσωματωμένη εφαρμογή διαχείρισης βαρδιών και εσόδων.</p>
+                    <h3 class="text-base font-semibold text-white">Projects & Εφαρμογές</h3>
+                    <p class="text-sm text-neutral-400 mt-1.5">Προσωπικές εφαρμογές και ψηφιακά εργαλεία σχεδιασμένα για πρακτική χρήση.</p>
                 </button>
                 <button onclick="switchTab('companies')" class="portfolio-card rounded-2xl p-6 text-left group">
                     <div class="w-10 h-10 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-colors">
@@ -408,7 +393,7 @@
                         <i data-lucide="folder-down" class="w-5 h-5"></i>
                     </div>
                     <h3 class="text-base font-semibold text-white">Αρχεία & Λήψεις</h3>
-                    <p class="text-sm text-neutral-400 mt-1.5">Πρόσβαση στο βιογραφικό (PDF), παρουσιάσεις και εκτελέσιμα εργαλεία HTML.</p>
+                    <p class="text-sm text-neutral-400 mt-1.5">Πρόσβαση στο βιογραφικό (PDF), παρουσιάσεις και έγγραφα.</p>
                 </button>
             </div>
         </section>
@@ -658,7 +643,31 @@
                     </div>
                 </div>
 
-                <!-- Company 2: Watt & Volt -->
+                <!-- Company 2: CQS Α.Ε. -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                CQS
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                Συνεργασία
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">CQS Α.Ε.</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Εξυπηρέτηση & Διαχείριση Πελατών</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Υπηρεσίες contact center, υποστήριξη πελατών και διαχείριση έργων εξ αποστάσεως επικοινωνίας.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-neutral-800/80">
+                        <a href="https://www.cqs.gr" target="_blank" rel="noopener noreferrer" class="text-xs text-neutral-400 hover:text-white inline-flex items-center gap-1.5 transition-colors">
+                            cqs.gr <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Company 3: Watt & Volt -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -677,7 +686,7 @@
                     </div>
                 </div>
 
-                <!-- Company 3: Volterra -->
+                <!-- Company 4: Volterra -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -696,7 +705,7 @@
                     </div>
                 </div>
 
-                <!-- Company 4: Wind Telecom -->
+                <!-- Company 5: Wind Telecom -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -715,7 +724,7 @@
                     </div>
                 </div>
 
-                <!-- Company 5: Forthnet - Nova -->
+                <!-- Company 6: Forthnet - Nova -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -734,7 +743,7 @@
                     </div>
                 </div>
 
-                <!-- Company 6: Germanos -->
+                <!-- Company 7: Germanos -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -753,7 +762,7 @@
                     </div>
                 </div>
 
-                <!-- Company 7: Nova Shop -->
+                <!-- Company 8: Nova Shop -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -772,7 +781,7 @@
                     </div>
                 </div>
 
-                <!-- Company 8: Underground Internet Cafe -->
+                <!-- Company 9: Underground Internet Cafe -->
                 <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-5">
@@ -794,7 +803,7 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- TAB 4: PROJECTS (+ INTERACTIVE SHIFT TRACKER 2.0)       -->
+        <!-- TAB 4: PROJECTS                                         -->
         <!-- ======================================================= -->
         <section id="tab-projects" class="tab-panel">
             <div class="pb-8 border-b border-neutral-800/80 mb-10">
@@ -805,125 +814,25 @@
                 </p>
             </div>
 
-            <!-- Featured Project: Daily Shift Tracker 2.0 -->
-            <div id="shift-tracker-container" class="portfolio-card rounded-2xl p-6 sm:p-8 mb-10 transition-all">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-neutral-800">
-                    <div>
-                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white text-black text-[11px] font-bold uppercase tracking-wider mb-3">
-                            Featured Project
-                        </div>
-                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Daily Shift Tracker 2.0 <span class="text-neutral-400 font-mono text-xl">($hift Tracker 2.0)</span></h3>
-                        <p class="text-sm text-neutral-400 mt-1.5 max-w-2xl">
-                            Ενσωματωμένη εφαρμογή καταγραφής βαρδιών, ωρών εργασίας, εσόδων, εξόδων φαγητού και καθαρού συνόλου με αυτόματη αποθήκευση στο πρόγραμμα περιήγησης (localStorage).
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button onclick="toggleTrackerFullscreen()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-medium text-white hover:bg-neutral-800 transition-colors">
-                            <i data-lucide="maximize-2" id="fullscreen-icon" class="w-4 h-4"></i>
-                            <span id="fullscreen-text">Πλήρης Οθόνη</span>
-                        </button>
-                        <button onclick="downloadShiftTrackerHTML()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition-colors">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            Λήψη HTML
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Summary KPI Bar inside Shift Tracker -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-6">
-                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
-                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Σύνολο Ωρών</div>
-                        <div id="st-total-hours" class="text-xl sm:text-2xl font-bold font-mono text-white mt-1">0.0 ω</div>
-                    </div>
-                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
-                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Σύνολο Εσόδων</div>
-                        <div id="st-total-earnings" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 mt-1">0.00 €</div>
-                    </div>
-                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
-                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Έξοδα Φαγητού</div>
-                        <div id="st-total-food" class="text-xl sm:text-2xl font-bold font-mono text-rose-400 mt-1">0.00 €</div>
-                    </div>
-                    <div class="bg-[#101010] border border-neutral-700 rounded-xl p-4">
-                        <div class="text-[11px] text-neutral-300 uppercase tracking-wider">Καθαρό Σύνολο</div>
-                        <div id="st-total-net" class="text-xl sm:text-2xl font-bold font-mono text-white mt-1">0.00 €</div>
-                    </div>
-                </div>
-
-                <!-- Input Form -->
-                <form id="shift-form" onsubmit="addShift(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-6 bg-[#101010] border border-neutral-800 rounded-xl p-4">
-                    <div>
-                        <label class="block text-[11px] text-neutral-400 mb-1.5">Ημερομηνία</label>
-                        <input type="date" id="st-date" required class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-neutral-400 mb-1.5">Έναρξη</label>
-                        <input type="time" id="st-start" required value="09:00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-neutral-400 mb-1.5">Λήξη</label>
-                        <input type="time" id="st-end" required value="17:00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-neutral-400 mb-1.5">Έσοδα (€)</label>
-                        <input type="number" id="st-earnings" step="0.01" min="0" required placeholder="π.χ. 65.00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-neutral-400 mb-1.5">Φαγητό (€)</label>
-                        <input type="number" id="st-food" step="0.01" min="0" value="0" placeholder="0.00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
-                    </div>
-                    <div class="flex items-end">
-                        <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 bg-white text-black font-semibold text-xs py-2.5 px-4 rounded-lg hover:bg-neutral-200 transition-colors">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            Προσθήκη
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Shifts Table -->
-                <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-[#101010]">
-                    <table class="w-full text-left border-collapse min-w-[620px]">
-                        <thead>
-                            <tr class="border-b border-neutral-800 text-[11px] uppercase tracking-wider text-neutral-400">
-                                <th class="py-3 px-4 font-medium">Ημερομηνία</th>
-                                <th class="py-3 px-4 font-medium">Ωράριο</th>
-                                <th class="py-3 px-4 font-medium">Ώρες</th>
-                                <th class="py-3 px-4 font-medium">Έσοδα</th>
-                                <th class="py-3 px-4 font-medium">Φαγητό</th>
-                                <th class="py-3 px-4 font-medium">Καθαρό</th>
-                                <th class="py-3 px-4 font-medium text-right">Ενέργεια</th>
-                            </tr>
-                        </thead>
-                        <tbody id="st-table-body" class="divide-y divide-neutral-800/70 text-xs sm:text-sm">
-                            <!-- Rows injected by JS -->
-                        </tbody>
-                    </table>
-                </div>
-                <div class="flex items-center justify-between mt-4 text-[11px] text-neutral-500">
-                    <span>Τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σας.</span>
-                    <button onclick="clearAllShifts()" class="text-neutral-400 hover:text-rose-400 transition-colors">Εκκαθάριση όλων</button>
-                </div>
-            </div>
-
-            <!-- Additional Future Project Placeholders -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="portfolio-card rounded-2xl p-6 border-dashed">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono text-neutral-400">Project #2</span>
+                        <span class="text-xs font-mono text-neutral-400">Project #1</span>
                         <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400">Σύντομα</span>
                     </div>
                     <h4 class="text-lg font-semibold text-white">Επόμενο Εργαλείο / Project</h4>
                     <p class="text-sm text-neutral-400 mt-2">
-                        Χώρος για μελλοντική εφαρμογή, case study ή παρουσίαση έργου.
+                        Χώρος για εφαρμογή που θα ανοίγει σε ξεχωριστή καρτέλα.
                     </p>
                 </div>
                 <div class="portfolio-card rounded-2xl p-6 border-dashed">
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono text-neutral-400">Project #3</span>
+                        <span class="text-xs font-mono text-neutral-400">Project #2</span>
                         <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400">Υπό Ανάπτυξη</span>
                     </div>
                     <h4 class="text-lg font-semibold text-white">Επόμενο Εργαλείο / Project</h4>
                     <p class="text-sm text-neutral-400 mt-2">
-                        Χώρος για μελλοντική εφαρμογή, εργαλείο παραγωγικότητας ή συνεργατικό έργο.
+                        Χώρος για μελλοντική εφαρμογή, case study ή παρουσίαση έργου.
                     </p>
                 </div>
             </div>
@@ -974,27 +883,6 @@
                                     </div>
                                 </td>
                             </tr>
-
-                            <!-- File 2: Shift Tracker HTML -->
-                            <tr class="hover:bg-neutral-800/30 transition-colors">
-                                <td class="py-4 px-6">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-700 flex items-center justify-center text-white">
-                                            <i data-lucide="file-code" class="w-4 h-4"></i>
-                                        </div>
-                                        <span class="font-medium text-white">Shift_Tracker_2.0.html</span>
-                                    </div>
-                                </td>
-                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">HTML App</td>
-                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">12 KB</td>
-                                <td class="py-4 px-6 text-neutral-400 text-xs">Δεκέμβριος 2026</td>
-                                <td class="py-4 px-6 text-right">
-                                    <div class="inline-flex items-center gap-2">
-                                        <button onclick="switchTab('projects')" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white hover:bg-neutral-800 transition-colors">Άνοιγμα</button>
-                                        <button onclick="downloadShiftTrackerHTML()" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors">Λήψη</button>
-                                    </div>
-                                </td>
-                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -1016,20 +904,18 @@
         </div>
     </footer>
 
-    <!-- Toast Notification Container (No alert/confirm) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Application Script -->
     <script>
-        // Initialize Lucide Icons
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             initAmbientScroll();
-            initShiftTracker();
         });
 
         // -------------------------------------------------------------
-        // 1. Scroll-Reactive Ambient Background (Desktop + Mobile)
+        // 1. Scroll-Reactive Ambient Background
         // -------------------------------------------------------------
         function initAmbientScroll() {
             const grid = document.getElementById('ambient-grid');
@@ -1111,201 +997,6 @@
             const isHidden = menu.classList.toggle('hidden');
             openIcon.classList.toggle('hidden', !isHidden);
             closeIcon.classList.toggle('hidden', isHidden);
-        }
-
-        // -------------------------------------------------------------
-        // 3. Toast Notification Helper
-        // -------------------------------------------------------------
-        function showToast(message) {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto bg-[#1e1e1e] border border-neutral-700 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
-            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            lucide.createIcons();
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('translate-y-2', 'opacity-0');
-                setTimeout(() => toast.remove(), 300);
-            }, 3200);
-        }
-
-        // -------------------------------------------------------------
-        // 4. Daily Shift Tracker 2.0 Logic
-        // -------------------------------------------------------------
-        const STORAGE_KEY = 'kv_shift_tracker_v2';
-        let shifts = [];
-
-        function initShiftTracker() {
-            const dateInput = document.getElementById('st-date');
-            if (dateInput) {
-                dateInput.value = new Date().toISOString().split('T')[0];
-            }
-
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                shifts = saved ? JSON.parse(saved) : [];
-            } catch (e) {
-                shifts = [];
-            }
-            renderShifts();
-        }
-
-        function calcHours(start, end) {
-            const [sh, sm] = start.split(':').map(Number);
-            const [eh, em] = end.split(':').map(Number);
-            let diff = (eh * 60 + em) - (sh * 60 + sm);
-            if (diff < 0) diff += 24 * 60;
-            return diff / 60;
-        }
-
-        function addShift(event) {
-            event.preventDefault();
-            const date = document.getElementById('st-date').value;
-            const start = document.getElementById('st-start').value;
-            const end = document.getElementById('st-end').value;
-            const earnings = parseFloat(document.getElementById('st-earnings').value) || 0;
-            const food = parseFloat(document.getElementById('st-food').value) || 0;
-
-            const newShift = {
-                id: Date.now(),
-                date,
-                start,
-                end,
-                hours: calcHours(start, end),
-                earnings,
-                food,
-                net: earnings - food
-            };
-
-            shifts.unshift(newShift);
-            saveShifts();
-            renderShifts();
-            document.getElementById('st-earnings').value = '';
-            document.getElementById('st-food').value = '0';
-            showToast('Η βάρδια καταχωρήθηκε επιτυχώς!');
-        }
-
-        function deleteShift(id) {
-            shifts = shifts.filter(s => s.id !== id);
-            saveShifts();
-            renderShifts();
-            showToast('Η εγγραφή διαγράφηκε.');
-        }
-
-        function clearAllShifts() {
-            if (shifts.length === 0) return;
-            shifts = [];
-            saveShifts();
-            renderShifts();
-            showToast('Όλες οι βάρδιες εκκαθαρίστηκαν.');
-        }
-
-        function saveShifts() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(shifts));
-            } catch (e) {
-                console.warn('localStorage unavailable');
-            }
-        }
-
-        function renderShifts() {
-            const tbody = document.getElementById('st-table-body');
-            if (!tbody) return;
-
-            let totalHours = 0, totalEarnings = 0, totalFood = 0, totalNet = 0;
-
-            if (shifts.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-8 px-4 text-center text-neutral-500 text-xs">
-                            Δεν υπάρχουν καταχωρημένες βάρδιες ακόμα. Συμπληρώστε την παραπάνω φόρμα για να ξεκινήσετε.
-                        </td>
-                    </tr>
-                `;
-            } else {
-                tbody.innerHTML = shifts.map(s => {
-                    totalHours += s.hours;
-                    totalEarnings += s.earnings;
-                    totalFood += s.food;
-                    totalNet += s.net;
-                    return `
-                        <tr class="hover:bg-neutral-800/30 transition-colors">
-                            <td class="py-3 px-4 font-mono text-white">${s.date}</td>
-                            <td class="py-3 px-4 font-mono text-neutral-300">${s.start} – ${s.end}</td>
-                            <td class="py-3 px-4 font-mono text-neutral-300">${s.hours.toFixed(1)} ω</td>
-                            <td class="py-3 px-4 font-mono text-emerald-400">${s.earnings.toFixed(2)} €</td>
-                            <td class="py-3 px-4 font-mono text-rose-400">${s.food.toFixed(2)} €</td>
-                            <td class="py-3 px-4 font-mono font-semibold text-white">${s.net.toFixed(2)} €</td>
-                            <td class="py-3 px-4 text-right">
-                                <button onclick="deleteShift(${s.id})" class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-400 hover:bg-neutral-800 transition-colors" title="Διαγραφή">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    `;
-                }).join('');
-                lucide.createIcons();
-            }
-
-            document.getElementById('st-total-hours').textContent = `${totalHours.toFixed(1)} ω`;
-            document.getElementById('st-total-earnings').textContent = `${totalEarnings.toFixed(2)} €`;
-            document.getElementById('st-total-food').textContent = `${totalFood.toFixed(2)} €`;
-            document.getElementById('st-total-net').textContent = `${totalNet.toFixed(2)} €`;
-        }
-
-        function toggleTrackerFullscreen() {
-            const container = document.getElementById('shift-tracker-container');
-            const text = document.getElementById('fullscreen-text');
-            const icon = document.getElementById('fullscreen-icon');
-            const isFull = container.classList.toggle('tracker-fullscreen');
-            text.textContent = isFull ? 'Κλείσιμο Πλήρους Οθόνης' : 'Πλήρης Οθόνη';
-            icon.setAttribute('data-lucide', isFull ? 'minimize-2' : 'maximize-2');
-            lucide.createIcons();
-        }
-
-        function downloadShiftTrackerHTML() {
-            const standaloneHTML = `<!DOCTYPE html>
-<html lang="el">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Shift Tracker 2.0 - Konstantinos Vrettos</title>
-<style>
-body{background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;padding:24px;max-width:860px;margin:auto}
-h1{font-size:24px;margin-bottom:4px}p{color:#a3a3a3;font-size:14px;margin-top:0}
-.card{background:#141414;border:1px solid #333;border-radius:14px;padding:18px;margin-bottom:18px}
-input,button{padding:10px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#fff;font-size:13px}
-button{background:#fff;color:#000;font-weight:600;cursor:pointer;border:none}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left}
-</style>
-</head>
-<body>
-<h1>Daily Shift Tracker 2.0</h1><p>Standalone Edition — Konstantinos Vrettos</p>
-<div class="card"><form id="f"><input type="date" id="d" required><input type="time" id="s" value="09:00" required><input type="time" id="e" value="17:00" required><input type="number" id="m" step="0.01" placeholder="Έσοδα €" required><input type="number" id="fd" step="0.01" value="0" placeholder="Φαγητό €"><button type="submit">Προσθήκη</button></form></div>
-<div class="card"><table><thead><tr><th>Ημ/νία</th><th>Ωράριο</th><th>Έσοδα</th><th>Φαγητό</th><th>Καθαρό</th></tr></thead><tbody id="tb"></tbody></table></div>
-<script>
-let data=JSON.parse(localStorage.getItem('shift_v2')||'[]');
-const d=document.getElementById('d');d.value=new Date().toISOString().split('T')[0];
-function render(){document.getElementById('tb').innerHTML=data.map(x=>\`<tr><td>\${x.d}</td><td>\${x.s}-\${x.e}</td><td>\${x.m.toFixed(2)}€</td><td>\${x.fd.toFixed(2)}€</td><td>\${(x.m-x.fd).toFixed(2)}€</td></tr>\`).join('');}
-document.getElementById('f').onsubmit=ev=>{ev.preventDefault();data.unshift({d:d.value,s:s.value,e:e.value,m:+m.value,fd:+fd.value});localStorage.setItem('shift_v2',JSON.stringify(data));render();};
-render();
-<\/script>
-</body></html>`;
-            const blob = new Blob([standaloneHTML], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'Shift_Tracker_2.0.html';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            showToast('Η λήψη του Shift_Tracker_2.0.html ξεκίνησε.');
         }
     </script>
 </body>
