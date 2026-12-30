@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="el" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konstantinos Vrettos | Προσωπικό Βιογραφικό & Portfolio</title>
+    <meta name="description" content="Επίσημη προσωπική ιστοσελίδα, βιογραφικό, συνεργασίες και projects του Κωνσταντίνου Βρεττού.">
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bg: {
+                            deep: '#0a0a0a',
+                            surface: '#141414',
+                            card: '#1e1e1e',
+                            elevated: '#2a2a2a',
+                        },
+                        border: {
+                            subtle: '#333333',
+                            hover: '#4d4d4d',
+                        },
+                        text: {
+                            primary: '#ffffff',
+                            secondary: '#a3a3a3',
+                            muted: '#737373',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Base Styling */
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', system-ui, sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 9999px;
+            border: 2px solid #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+
+        /* Fixed Ambient Scroll-Reactive Background */
+        #ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background-color: #0a0a0a;
+        }
+        #ambient-grid {
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 64px 64px;
+            transform-origin: center center;
+            will-change: transform;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.22;
+            will-change: transform;
+            transition: opacity 0.6s ease;
+        }
+        #orb-1 {
+            width: 52vw;
+            height: 52vw;
+            max-width: 680px;
+            max-height: 680px;
+            top: -15%;
+            left: -10%;
+            background: radial-gradient(circle, #ffffff 0%, #525252 40%, transparent 70%);
+        }
+        #orb-2 {
+            width: 48vw;
+            height: 48vw;
+            max-width: 600px;
+            max-height: 600px;
+            bottom: -15%;
+            right: -10%;
+            background: radial-gradient(circle, #a3a3a3 0%, #262626 50%, transparent 70%);
+        }
+        #ambient-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(10, 10, 10, 0.85) 100%);
+        }
+
+        /* Glassmorphic Header */
+        .glass-header {
+            background: rgba(10, 10, 10, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(51, 51, 51, 0.7);
+        }
+
+        /* Navigation Tab Active Underline */
+        .nav-tab {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-tab::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background: #ffffff;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 2px;
+        }
+        .nav-tab.active {
+            color: #ffffff;
+        }
+        .nav-tab.active::after {
+            transform: scaleX(1);
+        }
+
+        /* Tab Panel Transition */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tab-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Subtle Glow Hover */
+        .portfolio-card {
+            background: linear-gradient(145deg, rgba(26, 26, 26, 0.9), rgba(16, 16, 16, 0.95));
+            border: 1px solid #2e2e2e;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .portfolio-card:hover {
+            border-color: #525252;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+
+        /* Fullscreen Modal for Shift Tracker */
+        .tracker-fullscreen {
+            position: fixed !important;
+            inset: 12px !important;
+            z-index: 60 !important;
+            overflow-y: auto !important;
+            background: #141414 !important;
+            border: 1px solid #404040 !important;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95) !important;
+            border-radius: 20px !important;
+        }
+
+        /* Print Styling for CV PDF Export */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+            }
+            #ambient-bg, header, footer, #mobile-menu, .no-print, #toast-container {
+                display: none !important;
+            }
+            .tab-panel {
+                display: none !important;
+            }
+            #tab-cv {
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .portfolio-card, .print-card {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #d4d4d4 !important;
+                box-shadow: none !important;
+            }
+            .text-white, .text-text-primary {
+                color: #000000 !important;
+            }
+            .text-neutral-400, .text-neutral-300, .text-text-secondary, .text-neutral-500 {
+                color: #404040 !important;
+            }
+            main {
+                padding-top: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-white selection:text-black">
+
+    <!-- Scroll-Reactive Ambient Background -->
+    <div id="ambient-bg" aria-hidden="true">
+        <div id="ambient-grid"></div>
+        <div id="orb-1" class="ambient-orb"></div>
+        <div id="orb-2" class="ambient-orb"></div>
+        <!-- Subtle Geometric SVG Accents -->
+        <svg id="ambient-svg" class="absolute inset-0 w-full h-full opacity-[0.06]" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <circle id="svg-ring-1" cx="80%" cy="25%" r="220" fill="none" stroke="url(#lineGrad)" stroke-width="1"/>
+            <circle id="svg-ring-2" cx="20%" cy="75%" r="280" fill="none" stroke="url(#lineGrad)" stroke-width="0.75" stroke-dasharray="8 8"/>
+            <line x1="0" y1="30%" x2="100%" y2="65%" stroke="rgba(255,255,255,0.25)" stroke-width="0.5"/>
+        </svg>
+        <div id="ambient-vignette"></div>
+    </div>
+
+    <!-- Sticky Glassmorphic Header -->
+    <header class="glass-header sticky top-0 z-50 w-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Left: Profile Avatar + Brand Name -->
+                <button onclick="switchTab('home')" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-full overflow-hidden border border-neutral-700 group-hover:border-white transition-colors bg-neutral-900 flex items-center justify-center shrink-0">
+                        <img 
+                            src="https://placehold.co/120x120/1e1e1e/ffffff?text=KV" 
+                            alt="Konstantinos Vrettos" 
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <span class="hidden text-xs font-bold tracking-wider text-white">KV</span>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-sm sm:text-base font-semibold tracking-tight text-white group-hover:text-neutral-200 transition-colors">
+                            Konstantinos Vrettos
+                        </div>
+                        <div class="text-[11px] text-neutral-400 hidden sm:block">
+                            Sales & Training Specialist | Customer Experience
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Right: Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Κύρια πλοήγηση">
+                    <button class="nav-tab active text-sm font-medium text-neutral-400 hover:text-white py-1" data-tab="home" onclick="switchTab('home')">
+                        Αρχική
+                    </button>
+                    <button class="nav-tab text-sm font-medium text-neutral-400 hover:text-white py-1" data-tab="cv" onclick="switchTab('cv')">
+                        Βιογραφικό
+                    </button>
+                    <button class="nav-tab text-sm font-medium text-neutral-400 hover:text-white py-1" data-tab="companies" onclick="switchTab('companies')">
+                        Εταιρείες & Συνεργασίες
+                    </button>
+                    <button class="nav-tab text-sm font-medium text-neutral-400 hover:text-white py-1" data-tab="projects" onclick="switchTab('projects')">
+                        Projects
+                    </button>
+                    <button class="nav-tab text-sm font-medium text-neutral-400 hover:text-white py-1" data-tab="files" onclick="switchTab('files')">
+                        Αρχεία
+                    </button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800/70 transition-colors" aria-label="Άνοιγμα μενού" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-800/80 bg-[#0d0d0d]/95 backdrop-blur-xl">
+            <div class="px-4 py-3 space-y-1">
+                <button class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-neutral-800/70" data-tab="home" onclick="switchTab('home', true)">
+                    Αρχική
+                </button>
+                <button class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40" data-tab="cv" onclick="switchTab('cv', true)">
+                    Βιογραφικό
+                </button>
+                <button class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40" data-tab="companies" onclick="switchTab('companies', true)">
+                    Εταιρείες & Συνεργασίες
+                </button>
+                <button class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40" data-tab="projects" onclick="switchTab('projects', true)">
+                    Projects
+                </button>
+                <button class="mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40" data-tab="files" onclick="switchTab('files', true)">
+                    Αρχεία
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: ΑΡΧΙΚΗ ΣΕΛΙΔΑ (HOME)                             -->
+        <!-- ======================================================= -->
+        <section id="tab-home" class="tab-panel active">
+            <!-- Hero Section -->
+            <div class="pt-2 sm:pt-8 pb-14 max-w-4xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-800 text-xs text-neutral-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Ανοιχτός σε συνεργασίες & νέες προκλήσεις
+                </div>
+
+                <!-- Highlighted Kostas inside Konstantinos -->
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
+                    <span class="text-white">Ko</span><span class="text-white/15">n</span><span class="text-white">st</span><span class="text-white">a</span><span class="text-white/15">ntino</span><span class="text-white">s</span><br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-300 to-neutral-500">
+                        Vrettos
+                    </span>
+                </h1>
+
+                <p class="text-base sm:text-xl text-neutral-400 max-w-2xl leading-relaxed font-light">
+                    Επαγγελματίας με πάνω από 8 χρόνια εμπειρίας στις πωλήσεις, την εξυπηρέτηση πελατών και την εκπαίδευση ομάδων στον κλάδο των τηλεπικοινωνιών και της ενέργειας.
+                </p>
+
+                <!-- Quick Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <button onclick="switchTab('cv')" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-all shadow-lg shadow-white/10 active:scale-[0.98]">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Δες το Βιογραφικό
+                    </button>
+                    <a href="https://www.linkedin.com/in/konstantinos-vrettos-525702191/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-neutral-900 text-white font-medium text-sm border border-neutral-700 hover:border-neutral-500 hover:bg-neutral-800 transition-all active:scale-[0.98]">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+
+            <!-- Highlight Stats Strip (3 columns, removed 40%) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-4 pb-8">
+                <div class="portfolio-card rounded-2xl p-5 sm:p-6">
+                    <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">8+</div>
+                    <div class="text-xs sm:text-sm text-neutral-400 mt-1.5">Χρόνια Εμπειρίας</div>
+                </div>
+                <div class="portfolio-card rounded-2xl p-5 sm:p-6">
+                    <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">8</div>
+                    <div class="text-xs sm:text-sm text-neutral-400 mt-1.5">Εταιρείες & Συνεργασίες</div>
+                </div>
+                <div class="portfolio-card rounded-2xl p-5 sm:p-6">
+                    <div class="text-3xl sm:text-4xl font-bold text-white tracking-tight">76</div>
+                    <div class="text-xs sm:text-sm text-neutral-400 mt-1.5">WPM Ταχύτητα Πληκτρολόγησης</div>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Preview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6">
+                <button onclick="switchTab('projects')" class="portfolio-card rounded-2xl p-6 text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-colors">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-semibold text-white">Daily Shift Tracker 2.0</h3>
+                    <p class="text-sm text-neutral-400 mt-1.5">Δοκιμάστε απευθείας την ενσωματωμένη εφαρμογή διαχείρισης βαρδιών και εσόδων.</p>
+                </button>
+                <button onclick="switchTab('companies')" class="portfolio-card rounded-2xl p-6 text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-colors">
+                        <i data-lucide="building-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-semibold text-white">Εταιρείες & Συνεργασίες</h3>
+                    <p class="text-sm text-neutral-400 mt-1.5">Δείτε την πορεία μου σε εταιρείες τηλεπικοινωνιών, ενέργειας και λιανικής.</p>
+                </button>
+                <button onclick="switchTab('files')" class="portfolio-card rounded-2xl p-6 text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-neutral-800 border border-neutral-700 flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-black transition-colors">
+                        <i data-lucide="folder-down" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-base font-semibold text-white">Αρχεία & Λήψεις</h3>
+                    <p class="text-sm text-neutral-400 mt-1.5">Πρόσβαση στο βιογραφικό (PDF), παρουσιάσεις και εκτελέσιμα εργαλεία HTML.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: ΒΙΟΓΡΑΦΙΚΟ (CV)                                  -->
+        <!-- ======================================================= -->
+        <section id="tab-cv" class="tab-panel">
+            <!-- Header Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-neutral-800/80 mb-10">
+                <div>
+                    <div class="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-2">Curriculum Vitae</div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Βιογραφικό Σημείωμα</h2>
+                    <p class="text-sm text-neutral-400 mt-2">
+                        Συνοπτική παρουσίαση της επαγγελματικής μου εμπειρίας, της εκπαίδευσης και των δεξιοτήτων μου.
+                    </p>
+                </div>
+                <button onclick="window.print()" class="no-print inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-all shrink-0 active:scale-[0.98]">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    Εκτύπωση / Λήψη Βιογραφικού (PDF)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+                <!-- Left Main Column: Experience & Education -->
+                <div class="lg:col-span-8 space-y-10">
+                    <!-- Experience Timeline -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-white flex items-center gap-2.5 mb-6">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-neutral-400"></i>
+                            Επαγγελματική Εμπειρία
+                        </h3>
+                        <div class="space-y-6 border-l border-neutral-800 pl-6 ml-2">
+                            <!-- Entry 1: Delta Communications -->
+                            <div class="relative portfolio-card rounded-2xl p-6">
+                                <span class="absolute -left-[31px] top-7 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-[#0a0a0a]"></span>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <h4 class="text-lg font-semibold text-white">Senior Energy Consultant B2B</h4>
+                                    <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg w-fit">Ιαν 2026 – Σήμερα</span>
+                                </div>
+                                <div class="text-sm text-neutral-300 font-medium mb-3">Delta Communications • Remote, Ελλάδα</div>
+                                <ul class="list-disc list-inside space-y-1.5 text-sm text-neutral-400 leading-relaxed">
+                                    <li>Διαχείριση εταιρικών λογαριασμών (B2B) και συμβουλευτική επιχειρήσεων σε συμβόλαια ενέργειας.</li>
+                                    <li>Τροποποιήσεις συμβολαίων, καταχώρηση δεδομένων και υποστήριξη πελατών τηλεφωνικά και ψηφιακά.</li>
+                                    <li>Συντονισμός καθημερινών back-office εργασιών για την ομαλή ένταξη (onboarding) νέων επιχειρήσεων.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Entry 2: Watt & Volt -->
+                            <div class="relative portfolio-card rounded-2xl p-6">
+                                <span class="absolute -left-[31px] top-7 w-2.5 h-2.5 rounded-full bg-neutral-500 ring-4 ring-[#0a0a0a]"></span>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <h4 class="text-lg font-semibold text-white">Sales Trainer & Quality Administrator</h4>
+                                    <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg w-fit">Ιαν 2022 – Δεκ 2022</span>
+                                </div>
+                                <div class="text-sm text-neutral-300 font-medium mb-3">Watt & Volt S.A. • Μαρούσι, Αθήνα</div>
+                                <ul class="list-disc list-inside space-y-1.5 text-sm text-neutral-400 leading-relaxed">
+                                    <li>Εκπαίδευση onboarding και soft skills σε νέους συνεργάτες (2+ τμήματα τον μήνα).</li>
+                                    <li>Whisper coaching και ατομικές συναντήσεις (1:1) για υποστήριξη και παρακίνηση των agents.</li>
+                                    <li>Εβδομαδιαία αξιολόγηση απόδοσης παλαιών και νέων συνεργατών με πρακτικό feedback.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Entry 3: Volterra -->
+                            <div class="relative portfolio-card rounded-2xl p-6">
+                                <span class="absolute -left-[31px] top-7 w-2.5 h-2.5 rounded-full bg-neutral-500 ring-4 ring-[#0a0a0a]"></span>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <h4 class="text-lg font-semibold text-white">Customer Care Representative</h4>
+                                    <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg w-fit">Ιουλ 2021 – Δεκ 2021</span>
+                                </div>
+                                <div class="text-sm text-neutral-300 font-medium mb-3">Volterra S.A. • Μαρούσι, Αθήνα</div>
+                                <ul class="list-disc list-inside space-y-1.5 text-sm text-neutral-400 leading-relaxed">
+                                    <li>Διαχείριση εισερχόμενων και εξερχόμενων κλήσεων εξυπηρέτησης πελατών.</li>
+                                    <li>Καταχώρηση νέων συμβολαίων, ticketing και διαχείριση ηλεκτρονικής αλληλογραφίας (emails).</li>
+                                </ul>
+                            </div>
+
+                            <!-- Entry 4: Wind Telecom -->
+                            <div class="relative portfolio-card rounded-2xl p-6">
+                                <span class="absolute -left-[31px] top-7 w-2.5 h-2.5 rounded-full bg-neutral-500 ring-4 ring-[#0a0a0a]"></span>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <h4 class="text-lg font-semibold text-white">Tech Coach & Team Leader</h4>
+                                    <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg w-fit">Μαρ 2020 – Σεπ 2020</span>
+                                </div>
+                                <div class="text-sm text-neutral-300 font-medium mb-3">Wind Telecom (μέσω Mediatel) • Αθήνα</div>
+                                <ul class="list-disc list-inside space-y-1.5 text-sm text-neutral-400 leading-relaxed">
+                                    <li>Τεχνική υποστήριξη 1ου επιπέδου για οικιακούς και επαγγελματικούς πελάτες.</li>
+                                    <li>Προαγωγή σε Tech Coach (06/2020) και στη συνέχεια σε Team Leader (07-09/2020), επιβλέποντας το 40% του δυναμικού που εργαζόταν εξ αποστάσεως.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Entry 5: Forthnet - Nova -->
+                            <div class="relative portfolio-card rounded-2xl p-6">
+                                <span class="absolute -left-[31px] top-7 w-2.5 h-2.5 rounded-full bg-neutral-500 ring-4 ring-[#0a0a0a]"></span>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                                    <h4 class="text-lg font-semibold text-white">Sales Representative & Sub-Trainer</h4>
+                                    <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg w-fit">Μαι 2017 – Μαρ 2020</span>
+                                </div>
+                                <div class="text-sm text-neutral-300 font-medium mb-3">Forthnet - Nova (μέσω Mediatel) • Αθήνα</div>
+                                <ul class="list-disc list-inside space-y-1.5 text-sm text-neutral-400 leading-relaxed">
+                                    <li>Επίτευξη σταθερών στόχων πωλήσεων και επανειλημμένα sales bonuses.</li>
+                                    <li>Εξέλιξη σε Sales Coach (2018) και Sub-Trainer (2019–2020), αναλαμβάνοντας την εκπαίδευση και καθοδήγηση νέων ομάδων.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-white flex items-center gap-2.5 mb-6">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-neutral-400"></i>
+                            Εκπαίδευση
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="portfolio-card rounded-2xl p-6">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                    <h4 class="text-base font-semibold text-white">Φυσικοθεραπεία (Μη ολοκληρωμένες σπουδές)</h4>
+                                    <span class="text-xs font-mono text-neutral-400">2013 – 2015</span>
+                                </div>
+                                <div class="text-sm text-neutral-300">A.M.C. - Μητροπολιτικό Κολλέγιο (σε συνεργασία με το Queen Margaret University, UK)</div>
+                                <p class="text-sm text-neutral-400 mt-2">Σχετικά μαθήματα: Διαχείριση Άγχους, Ψυχολογικές Διαστάσεις του Πόνου, Επικοινωνία με Ασθενείς.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Skills, Languages, Contact -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- Contact Details -->
+                    <div class="portfolio-card rounded-2xl p-6">
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="mail" class="w-4 h-4 text-neutral-400"></i>
+                            Επικοινωνία
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <a href="mailto:kvrettos@yahoo.com" class="flex items-center gap-3 text-neutral-300 hover:text-white transition-colors">
+                                <i data-lucide="at-sign" class="w-4 h-4 text-neutral-500"></i>
+                                <span>kvrettos@yahoo.com</span>
+                            </a>
+                            <a href="tel:+306938752606" class="flex items-center gap-3 text-neutral-300 hover:text-white transition-colors">
+                                <i data-lucide="phone" class="w-4 h-4 text-neutral-500"></i>
+                                <span>+30 693 8752 606</span>
+                            </a>
+                            <div class="flex items-center gap-3 text-neutral-300">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-neutral-500"></i>
+                                <span>Ερέτρια, Εύβοια / Αθήνα</span>
+                            </div>
+                            <a href="https://www.linkedin.com/in/konstantinos-vrettos-525702191/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-neutral-300 hover:text-white transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-neutral-500"></i>
+                                <span class="truncate">linkedin.com/in/konstantinos-vrettos-525702191</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Skills Tags -->
+                    <div class="portfolio-card rounded-2xl p-6">
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="cpu" class="w-4 h-4 text-neutral-400"></i>
+                            Δεξιότητες
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">B2B / B2C Πωλήσεις</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Εκπαίδευση & Onboarding</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Team Coaching</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Αξιολόγηση Απόδοσης</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">CRM Systems</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Εξυπηρέτηση Πελατών</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Επίλυση Συγκρούσεων</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Συναισθηματική Νοημοσύνη</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-200">Πληκτρολόγηση: 76 WPM</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="portfolio-card rounded-2xl p-6">
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="languages" class="w-4 h-4 text-neutral-400"></i>
+                            Γλώσσες
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-neutral-200">Ελληνικά</span>
+                                <span class="text-xs font-mono text-neutral-400">Μητρική</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
+                                <div class="w-full h-full bg-white rounded-full"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2">
+                                <span class="text-neutral-200">Αγγλικά</span>
+                                <span class="text-xs font-mono text-neutral-400">Άριστα (C1)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-neutral-900 rounded-full overflow-hidden">
+                                <div class="w-[88%] h-full bg-neutral-300 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interests -->
+                    <div class="portfolio-card rounded-2xl p-6">
+                        <h3 class="text-base font-semibold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-neutral-400"></i>
+                            Ενδιαφέροντα
+                        </h3>
+                        <div class="flex flex-wrap gap-2 text-xs text-neutral-400">
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Ανάγνωση</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Συγγραφή</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Μουσική</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Ταξίδια</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Φωτογραφία</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neutral-900/70 border border-neutral-800">Μαγειρική</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 3: ΕΤΑΙΡΕΙΕΣ & ΣΥΝΕΡΓΑΣΙΕΣ                         -->
+        <!-- ======================================================= -->
+        <section id="tab-companies" class="tab-panel">
+            <div class="pb-8 border-b border-neutral-800/80 mb-10">
+                <div class="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-2">Network & Experience</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Εταιρείες & Συνεργασίες</h2>
+                <p class="text-sm text-neutral-400 mt-2 max-w-2xl">
+                    Εταιρείες στους κλάδους των τηλεπικοινωνιών, της ενέργειας και της λιανικής στις οποίες έχω εργαστεί και συνεισφέρει.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Company 1: Delta Communications -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                DC
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                2026 – Σήμερα
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Delta Communications</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Senior Energy Consultant B2B</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Συμβουλευτική επιχειρήσεων σε θέματα ενέργειας, διαχείριση συμβολαίων και συντονισμός back-office διαδικασιών σε εξ αποστάσεως περιβάλλον.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 2: Watt & Volt -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                W&V
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                2022
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Watt & Volt S.A.</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Sales Trainer & Quality Administrator</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Εκπαίδευση νέων τμημάτων πωλήσεων, καθοδήγηση (whispering) και εβδομαδιαία αξιολόγηση ποιότητας και απόδοσης.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 3: Volterra -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                VL
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                2021
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Volterra S.A.</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Customer Care Representative</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Εξυπηρέτηση πελατών στον κλάδο της ενέργειας, διαχείριση νέων συμβολαίων, ticketing και γραπτή επικοινωνία.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 4: Wind Telecom -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                WT
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                2020
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Wind Telecom (Mediatel)</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Tech Coach & Team Leader</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Τεχνική υποστήριξη 1ου επιπέδου και ταχεία εξέλιξη σε θέση Team Leader με ευθύνη το 40% της εξ αποστάσεως ομάδας.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 5: Forthnet - Nova -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                FN
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                2017 – 2020
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Forthnet - Nova (Mediatel)</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Sales Representative & Sub-Trainer</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Πωλήσεις υπηρεσιών τηλεφωνίας, internet και συνδρομητικής τηλεόρασης, coaching νέων συναδέλφων και διεξαγωγή εκπαιδεύσεων.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 6: Germanos -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                GR
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                Συνεργασία
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Germanos</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Τηλεπικοινωνίες & Τεχνολογία</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Εξυπηρέτηση πελατών, πωλήσεις προϊόντων τεχνολογίας και υπηρεσιών τηλεπικοινωνιών σε κατάστημα λιανικής.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 7: Nova Shop -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                NS
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                Συνεργασία
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Nova Shop</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Τηλεπικοινωνίες & Λιανική</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Εξυπηρέτηση συνδρομητών, προώθηση προγραμμάτων κινητής, σταθερής τηλεφωνίας, internet και συνδρομητικής τηλεόρασης.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company 8: Underground Internet Cafe -->
+                <div class="portfolio-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-700 flex items-center justify-center font-bold text-white tracking-wider">
+                                UG
+                            </div>
+                            <span class="text-xs font-mono text-neutral-400 bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded-lg">
+                                Συνεργασία
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Underground Internet Cafe</h3>
+                        <div class="text-xs text-neutral-400 font-medium mt-1 mb-3">Εξυπηρέτηση & Τεχνική Υποστήριξη</div>
+                        <p class="text-sm text-neutral-400 leading-relaxed">
+                            Καθημερινή εξυπηρέτηση πελατών, διαχείριση σταθμών εργασίας και υποστήριξη λειτουργίας καταστήματος.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 4: PROJECTS (+ INTERACTIVE SHIFT TRACKER 2.0)       -->
+        <!-- ======================================================= -->
+        <section id="tab-projects" class="tab-panel">
+            <div class="pb-8 border-b border-neutral-800/80 mb-10">
+                <div class="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-2">Interactive Works</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Projects & Εφαρμογές</h2>
+                <p class="text-sm text-neutral-400 mt-2 max-w-2xl">
+                    Προσωπικές εφαρμογές και ψηφιακά εργαλεία σχεδιασμένα για πρακτική καθημερινή χρήση.
+                </p>
+            </div>
+
+            <!-- Featured Project: Daily Shift Tracker 2.0 -->
+            <div id="shift-tracker-container" class="portfolio-card rounded-2xl p-6 sm:p-8 mb-10 transition-all">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-neutral-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white text-black text-[11px] font-bold uppercase tracking-wider mb-3">
+                            Featured Project
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Daily Shift Tracker 2.0 <span class="text-neutral-400 font-mono text-xl">($hift Tracker 2.0)</span></h3>
+                        <p class="text-sm text-neutral-400 mt-1.5 max-w-2xl">
+                            Ενσωματωμένη εφαρμογή καταγραφής βαρδιών, ωρών εργασίας, εσόδων, εξόδων φαγητού και καθαρού συνόλου με αυτόματη αποθήκευση στο πρόγραμμα περιήγησης (localStorage).
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="toggleTrackerFullscreen()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-xs font-medium text-white hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="maximize-2" id="fullscreen-icon" class="w-4 h-4"></i>
+                            <span id="fullscreen-text">Πλήρης Οθόνη</span>
+                        </button>
+                        <button onclick="downloadShiftTrackerHTML()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black text-xs font-semibold hover:bg-neutral-200 transition-colors">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            Λήψη HTML
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary KPI Bar inside Shift Tracker -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 my-6">
+                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
+                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Σύνολο Ωρών</div>
+                        <div id="st-total-hours" class="text-xl sm:text-2xl font-bold font-mono text-white mt-1">0.0 ω</div>
+                    </div>
+                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
+                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Σύνολο Εσόδων</div>
+                        <div id="st-total-earnings" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400 mt-1">0.00 €</div>
+                    </div>
+                    <div class="bg-[#101010] border border-neutral-800 rounded-xl p-4">
+                        <div class="text-[11px] text-neutral-400 uppercase tracking-wider">Έξοδα Φαγητού</div>
+                        <div id="st-total-food" class="text-xl sm:text-2xl font-bold font-mono text-rose-400 mt-1">0.00 €</div>
+                    </div>
+                    <div class="bg-[#101010] border border-neutral-700 rounded-xl p-4">
+                        <div class="text-[11px] text-neutral-300 uppercase tracking-wider">Καθαρό Σύνολο</div>
+                        <div id="st-total-net" class="text-xl sm:text-2xl font-bold font-mono text-white mt-1">0.00 €</div>
+                    </div>
+                </div>
+
+                <!-- Input Form -->
+                <form id="shift-form" onsubmit="addShift(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-6 bg-[#101010] border border-neutral-800 rounded-xl p-4">
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1.5">Ημερομηνία</label>
+                        <input type="date" id="st-date" required class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1.5">Έναρξη</label>
+                        <input type="time" id="st-start" required value="09:00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1.5">Λήξη</label>
+                        <input type="time" id="st-end" required value="17:00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1.5">Έσοδα (€)</label>
+                        <input type="number" id="st-earnings" step="0.01" min="0" required placeholder="π.χ. 65.00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-neutral-400 mb-1.5">Φαγητό (€)</label>
+                        <input type="number" id="st-food" step="0.01" min="0" value="0" placeholder="0.00" class="w-full bg-[#1a1a1a] border border-neutral-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full inline-flex items-center justify-center gap-1.5 bg-white text-black font-semibold text-xs py-2.5 px-4 rounded-lg hover:bg-neutral-200 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Προσθήκη
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Shifts Table -->
+                <div class="overflow-x-auto rounded-xl border border-neutral-800 bg-[#101010]">
+                    <table class="w-full text-left border-collapse min-w-[620px]">
+                        <thead>
+                            <tr class="border-b border-neutral-800 text-[11px] uppercase tracking-wider text-neutral-400">
+                                <th class="py-3 px-4 font-medium">Ημερομηνία</th>
+                                <th class="py-3 px-4 font-medium">Ωράριο</th>
+                                <th class="py-3 px-4 font-medium">Ώρες</th>
+                                <th class="py-3 px-4 font-medium">Έσοδα</th>
+                                <th class="py-3 px-4 font-medium">Φαγητό</th>
+                                <th class="py-3 px-4 font-medium">Καθαρό</th>
+                                <th class="py-3 px-4 font-medium text-right">Ενέργεια</th>
+                            </tr>
+                        </thead>
+                        <tbody id="st-table-body" class="divide-y divide-neutral-800/70 text-xs sm:text-sm">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex items-center justify-between mt-4 text-[11px] text-neutral-500">
+                    <span>Τα δεδομένα αποθηκεύονται τοπικά στη συσκευή σας.</span>
+                    <button onclick="clearAllShifts()" class="text-neutral-400 hover:text-rose-400 transition-colors">Εκκαθάριση όλων</button>
+                </div>
+            </div>
+
+            <!-- Additional Future Project Placeholders -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="portfolio-card rounded-2xl p-6 border-dashed">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono text-neutral-400">Project #2</span>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400">Σύντομα</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-white">Επόμενο Εργαλείο / Project</h4>
+                    <p class="text-sm text-neutral-400 mt-2">
+                        Χώρος για μελλοντική εφαρμογή, case study ή παρουσίαση έργου.
+                    </p>
+                </div>
+                <div class="portfolio-card rounded-2xl p-6 border-dashed">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono text-neutral-400">Project #3</span>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400">Υπό Ανάπτυξη</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-white">Επόμενο Εργαλείο / Project</h4>
+                    <p class="text-sm text-neutral-400 mt-2">
+                        Χώρος για μελλοντική εφαρμογή, εργαλείο παραγωγικότητας ή συνεργατικό έργο.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 5: ΑΡΧΕΙΑ (FILES)                                   -->
+        <!-- ======================================================= -->
+        <section id="tab-files" class="tab-panel">
+            <div class="pb-8 border-b border-neutral-800/80 mb-10">
+                <div class="text-xs font-mono text-neutral-500 uppercase tracking-widest mb-2">Documents & Assets</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Αρχεία & Λήψεις</h2>
+                <p class="text-sm text-neutral-400 mt-2 max-w-2xl">
+                    Οργανωμένο αποθετήριο με το βιογραφικό μου, εργαλεία και παρουσιάσεις διαθέσιμα για προεπισκόπηση ή λήψη.
+                </p>
+            </div>
+
+            <div class="portfolio-card rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="border-b border-neutral-800 bg-[#121212] text-[11px] uppercase tracking-wider text-neutral-400">
+                                <th class="py-4 px-6 font-medium">Όνομα Αρχείου</th>
+                                <th class="py-4 px-6 font-medium">Τύπος</th>
+                                <th class="py-4 px-6 font-medium">Μέγεθος</th>
+                                <th class="py-4 px-6 font-medium">Ημερομηνία</th>
+                                <th class="py-4 px-6 font-medium text-right">Ενέργειες</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-neutral-800/70 text-sm">
+                            <!-- File 1: CV PDF -->
+                            <tr class="hover:bg-neutral-800/30 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-700 flex items-center justify-center text-white">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="font-medium text-white">Βιογραφικό_Konstantinos_Vrettos.pdf</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">PDF</td>
+                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">~240 KB</td>
+                                <td class="py-4 px-6 text-neutral-400 text-xs">Δεκέμβριος 2026</td>
+                                <td class="py-4 px-6 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button onclick="switchTab('cv')" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white hover:bg-neutral-800 transition-colors">Προεπισκόπηση</button>
+                                        <button onclick="switchTab('cv'); setTimeout(() => window.print(), 300);" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors">Λήψη PDF</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- File 2: Shift Tracker HTML -->
+                            <tr class="hover:bg-neutral-800/30 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-neutral-900 border border-neutral-700 flex items-center justify-center text-white">
+                                            <i data-lucide="file-code" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="font-medium text-white">Shift_Tracker_2.0.html</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">HTML App</td>
+                                <td class="py-4 px-6 text-neutral-400 font-mono text-xs">12 KB</td>
+                                <td class="py-4 px-6 text-neutral-400 text-xs">Δεκέμβριος 2026</td>
+                                <td class="py-4 px-6 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button onclick="switchTab('projects')" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs text-white hover:bg-neutral-800 transition-colors">Άνοιγμα</button>
+                                        <button onclick="downloadShiftTrackerHTML()" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors">Λήψη</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-neutral-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+            <div>© 2026 Konstantinos Vrettos. Όλα τα δικαιώματα διατηρούνται.</div>
+            <div class="flex items-center gap-5">
+                <button onclick="switchTab('home')" class="hover:text-white transition-colors">Αρχική</button>
+                <button onclick="switchTab('cv')" class="hover:text-white transition-colors">Βιογραφικό</button>
+                <button onclick="switchTab('projects')" class="hover:text-white transition-colors">Projects</button>
+                <a href="https://www.linkedin.com/in/konstantinos-vrettos-525702191/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container (No alert/confirm) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Script -->
+    <script>
+        // Initialize Lucide Icons
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initAmbientScroll();
+            initShiftTracker();
+        });
+
+        // -------------------------------------------------------------
+        // 1. Scroll-Reactive Ambient Background (Desktop + Mobile)
+        // -------------------------------------------------------------
+        function initAmbientScroll() {
+            const grid = document.getElementById('ambient-grid');
+            const orb1 = document.getElementById('orb-1');
+            const orb2 = document.getElementById('orb-2');
+            const ring1 = document.getElementById('svg-ring-1');
+            const ring2 = document.getElementById('svg-ring-2');
+
+            let targetScroll = window.scrollY;
+            let currentScroll = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                targetScroll = window.scrollY;
+            }, { passive: true });
+
+            function animate() {
+                currentScroll += (targetScroll - currentScroll) * 0.08;
+                const progress = currentScroll * 0.0008;
+
+                if (grid) {
+                    grid.style.transform = `translate3d(0, ${-currentScroll * 0.12}px, 0) rotate(${progress * 10}deg)`;
+                }
+                if (orb1) {
+                    orb1.style.transform = `translate3d(${Math.sin(progress * 2) * 40}px, ${currentScroll * 0.18}px, 0) scale(${1 + Math.sin(progress) * 0.08})`;
+                }
+                if (orb2) {
+                    orb2.style.transform = `translate3d(${Math.cos(progress * 2) * -40}px, ${-currentScroll * 0.14}px, 0) scale(${1 + Math.cos(progress) * 0.08})`;
+                }
+                if (ring1) {
+                    ring1.setAttribute('transform', `translate(0, ${currentScroll * 0.08}) rotate(${progress * 35}, 80%, 25%)`);
+                }
+                if (ring2) {
+                    ring2.setAttribute('transform', `translate(0, ${-currentScroll * 0.06}) rotate(${-progress * 25}, 20%, 75%)`);
+                }
+
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        // -------------------------------------------------------------
+        // 2. Smooth Tab Switching & Mobile Menu
+        // -------------------------------------------------------------
+        function switchTab(tabId, closeMobile = false) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const activePanel = document.getElementById(`tab-${tabId}`);
+            if (activePanel) {
+                activePanel.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+
+            document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-neutral-800/70';
+                } else {
+                    btn.className = 'mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40';
+                }
+            });
+
+            if (closeMobile) {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.add('hidden');
+                document.getElementById('menu-icon-open').classList.remove('hidden');
+                document.getElementById('menu-icon-close').classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const isHidden = menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', !isHidden);
+            closeIcon.classList.toggle('hidden', isHidden);
+        }
+
+        // -------------------------------------------------------------
+        // 3. Toast Notification Helper
+        // -------------------------------------------------------------
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto bg-[#1e1e1e] border border-neutral-700 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // -------------------------------------------------------------
+        // 4. Daily Shift Tracker 2.0 Logic
+        // -------------------------------------------------------------
+        const STORAGE_KEY = 'kv_shift_tracker_v2';
+        let shifts = [];
+
+        function initShiftTracker() {
+            const dateInput = document.getElementById('st-date');
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                shifts = saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                shifts = [];
+            }
+            renderShifts();
+        }
+
+        function calcHours(start, end) {
+            const [sh, sm] = start.split(':').map(Number);
+            const [eh, em] = end.split(':').map(Number);
+            let diff = (eh * 60 + em) - (sh * 60 + sm);
+            if (diff < 0) diff += 24 * 60;
+            return diff / 60;
+        }
+
+        function addShift(event) {
+            event.preventDefault();
+            const date = document.getElementById('st-date').value;
+            const start = document.getElementById('st-start').value;
+            const end = document.getElementById('st-end').value;
+            const earnings = parseFloat(document.getElementById('st-earnings').value) || 0;
+            const food = parseFloat(document.getElementById('st-food').value) || 0;
+
+            const newShift = {
+                id: Date.now(),
+                date,
+                start,
+                end,
+                hours: calcHours(start, end),
+                earnings,
+                food,
+                net: earnings - food
+            };
+
+            shifts.unshift(newShift);
+            saveShifts();
+            renderShifts();
+            document.getElementById('st-earnings').value = '';
+            document.getElementById('st-food').value = '0';
+            showToast('Η βάρδια καταχωρήθηκε επιτυχώς!');
+        }
+
+        function deleteShift(id) {
+            shifts = shifts.filter(s => s.id !== id);
+            saveShifts();
+            renderShifts();
+            showToast('Η εγγραφή διαγράφηκε.');
+        }
+
+        function clearAllShifts() {
+            if (shifts.length === 0) return;
+            shifts = [];
+            saveShifts();
+            renderShifts();
+            showToast('Όλες οι βάρδιες εκκαθαρίστηκαν.');
+        }
+
+        function saveShifts() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(shifts));
+            } catch (e) {
+                console.warn('localStorage unavailable');
+            }
+        }
+
+        function renderShifts() {
+            const tbody = document.getElementById('st-table-body');
+            if (!tbody) return;
+
+            let totalHours = 0, totalEarnings = 0, totalFood = 0, totalNet = 0;
+
+            if (shifts.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 px-4 text-center text-neutral-500 text-xs">
+                            Δεν υπάρχουν καταχωρημένες βάρδιες ακόμα. Συμπληρώστε την παραπάνω φόρμα για να ξεκινήσετε.
+                        </td>
+                    </tr>
+                `;
+            } else {
+                tbody.innerHTML = shifts.map(s => {
+                    totalHours += s.hours;
+                    totalEarnings += s.earnings;
+                    totalFood += s.food;
+                    totalNet += s.net;
+                    return `
+                        <tr class="hover:bg-neutral-800/30 transition-colors">
+                            <td class="py-3 px-4 font-mono text-white">${s.date}</td>
+                            <td class="py-3 px-4 font-mono text-neutral-300">${s.start} – ${s.end}</td>
+                            <td class="py-3 px-4 font-mono text-neutral-300">${s.hours.toFixed(1)} ω</td>
+                            <td class="py-3 px-4 font-mono text-emerald-400">${s.earnings.toFixed(2)} €</td>
+                            <td class="py-3 px-4 font-mono text-rose-400">${s.food.toFixed(2)} €</td>
+                            <td class="py-3 px-4 font-mono font-semibold text-white">${s.net.toFixed(2)} €</td>
+                            <td class="py-3 px-4 text-right">
+                                <button onclick="deleteShift(${s.id})" class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-400 hover:bg-neutral-800 transition-colors" title="Διαγραφή">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+                lucide.createIcons();
+            }
+
+            document.getElementById('st-total-hours').textContent = `${totalHours.toFixed(1)} ω`;
+            document.getElementById('st-total-earnings').textContent = `${totalEarnings.toFixed(2)} €`;
+            document.getElementById('st-total-food').textContent = `${totalFood.toFixed(2)} €`;
+            document.getElementById('st-total-net').textContent = `${totalNet.toFixed(2)} €`;
+        }
+
+        function toggleTrackerFullscreen() {
+            const container = document.getElementById('shift-tracker-container');
+            const text = document.getElementById('fullscreen-text');
+            const icon = document.getElementById('fullscreen-icon');
+            const isFull = container.classList.toggle('tracker-fullscreen');
+            text.textContent = isFull ? 'Κλείσιμο Πλήρους Οθόνης' : 'Πλήρης Οθόνη';
+            icon.setAttribute('data-lucide', isFull ? 'minimize-2' : 'maximize-2');
+            lucide.createIcons();
+        }
+
+        function downloadShiftTrackerHTML() {
+            const standaloneHTML = `<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Shift Tracker 2.0 - Konstantinos Vrettos</title>
+<style>
+body{background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;padding:24px;max-width:860px;margin:auto}
+h1{font-size:24px;margin-bottom:4px}p{color:#a3a3a3;font-size:14px;margin-top:0}
+.card{background:#141414;border:1px solid #333;border-radius:14px;padding:18px;margin-bottom:18px}
+input,button{padding:10px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#fff;font-size:13px}
+button{background:#fff;color:#000;font-weight:600;cursor:pointer;border:none}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #2a2a2a;text-align:left}
+</style>
+</head>
+<body>
+<h1>Daily Shift Tracker 2.0</h1><p>Standalone Edition — Konstantinos Vrettos</p>
+<div class="card"><form id="f"><input type="date" id="d" required><input type="time" id="s" value="09:00" required><input type="time" id="e" value="17:00" required><input type="number" id="m" step="0.01" placeholder="Έσοδα €" required><input type="number" id="fd" step="0.01" value="0" placeholder="Φαγητό €"><button type="submit">Προσθήκη</button></form></div>
+<div class="card"><table><thead><tr><th>Ημ/νία</th><th>Ωράριο</th><th>Έσοδα</th><th>Φαγητό</th><th>Καθαρό</th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+let data=JSON.parse(localStorage.getItem('shift_v2')||'[]');
+const d=document.getElementById('d');d.value=new Date().toISOString().split('T')[0];
+function render(){document.getElementById('tb').innerHTML=data.map(x=>\`<tr><td>\${x.d}</td><td>\${x.s}-\${x.e}</td><td>\${x.m.toFixed(2)}€</td><td>\${x.fd.toFixed(2)}€</td><td>\${(x.m-x.fd).toFixed(2)}€</td></tr>\`).join('');}
+document.getElementById('f').onsubmit=ev=>{ev.preventDefault();data.unshift({d:d.value,s:s.value,e:e.value,m:+m.value,fd:+fd.value});localStorage.setItem('shift_v2',JSON.stringify(data));render();};
+render();
+<\/script>
+</body></html>`;
+            const blob = new Blob([standaloneHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Shift_Tracker_2.0.html';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('Η λήψη του Shift_Tracker_2.0.html ξεκίνησε.');
+        }
+    </script>
+</body>
+</html>
