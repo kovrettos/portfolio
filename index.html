@@ -850,17 +850,39 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="portfolio-card rounded-2xl p-6 border-dashed">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono text-neutral-300">Project #1</span>
-                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900/90 border border-white/15 text-neutral-300" data-i18n="proj_badge_soon">Σύντομα</span>
+            <!-- Embedded Project: Daily Shift Tracker 2.0 -->
+            <div class="portfolio-card rounded-2xl overflow-hidden mb-8">
+                <!-- Header & Download Button (outside iframe) -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 border-b border-white/10 bg-black/40">
+                    <div>
+                        <div class="flex items-center gap-2.5 mb-1">
+                            <span class="text-xs font-mono text-neutral-400">Project #1</span>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-medium" data-i18n="proj_badge_live">Ενεργό</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Daily Shift Tracker 2.0</h3>
+                        <p class="text-sm text-neutral-300 mt-1" data-i18n="proj_shift_desc">
+                            Διαδραστική εφαρμογή καταγραφής βαρδιών και υπολογισμού αμοιβών.
+                        </p>
                     </div>
-                    <h4 class="text-lg font-semibold text-white" data-i18n="proj_next_title">Επόμενο Εργαλείο / Project</h4>
-                    <p class="text-sm text-neutral-300 mt-2" data-i18n="proj1_desc">
-                        Χώρος για εφαρμογή που θα ανοίγει σε ξεχωριστή καρτέλα.
-                    </p>
+                    <a href="$hift Tracker 2.0.html" download="$hift Tracker 2.0.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 text-neutral-950 font-semibold text-sm hover:bg-emerald-400 transition-all shrink-0 active:scale-[0.98]">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span data-i18n="btn_download_html">Download HTML</span>
+                    </a>
                 </div>
+
+                <!-- Interactive Iframe -->
+                <div class="w-full h-[750px] bg-[#0b132b]">
+                    <iframe 
+                        src="$hift Tracker 2.0.html" 
+                        title="Daily Shift Tracker 2.0"
+                        loading="lazy"
+                        class="w-full h-full border-0 block"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="portfolio-card rounded-2xl p-6 border-dashed">
                     <div class="flex items-center justify-between mb-4">
                         <span class="text-xs font-mono text-neutral-300">Project #2</span>
@@ -1094,6 +1116,9 @@
 
                 proj_title: "Projects & Εφαρμογές",
                 proj_subtitle: "Προσωπικές εφαρμογές και ψηφιακά εργαλεία σχεδιασμένα για πρακτική καθημερινή χρήση.",
+                proj_badge_live: "Ενεργό",
+                proj_shift_desc: "Διαδραστική εφαρμογή καταγραφής βαρδιών και υπολογισμού αμοιβών.",
+                btn_download_html: "Download HTML",
                 proj_badge_soon: "Σύντομα",
                 proj_badge_dev: "Υπό Ανάπτυξη",
                 proj_next_title: "Επόμενο Εργαλείο / Project",
@@ -1224,6 +1249,9 @@
 
                 proj_title: "Projects & Apps",
                 proj_subtitle: "Personal applications and digital tools built for practical everyday use.",
+                proj_badge_live: "Live",
+                proj_shift_desc: "Interactive shift logging and earnings calculation app.",
+                btn_download_html: "Download HTML",
                 proj_badge_soon: "Coming Soon",
                 proj_badge_dev: "In Development",
                 proj_next_title: "Upcoming Tool / Project",
@@ -1397,4 +1425,7 @@
     </script>
 </body>
 </html>
-```[cite: 1, 2, 3]
+```[cite: 5]
+
+### Τι χρειάζεται να προσέξεις:
+Αρκεί το αρχείο `$hift Tracker 2.0.html` να βρίσκεται στον **ίδιο φάκελο** με αυτό το HTML αρχείο (όπως ακριβώς έχεις και τις εικόνες `img selfie.webp`, `image_cbac59.jpg` κλπ.)[cite: 5]. Όταν πατάς στην καρτέλα **Projects**, η εφαρμογή θα φορτώνει κανονικά μέσα στο πλαίσιο και το πράσινο κουμπί **Download HTML** θα είναι πάνω δεξιά.
