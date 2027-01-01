@@ -854,4 +854,560 @@
                     </div>
                     <h4 class="text-lg font-semibold text-white" data-i18n="proj_next_title">Επόμενο Εργαλείο / Project</h4>
                     <p class="text-sm text-neutral-300 mt-2" data-i18n="proj1_desc">
-                        Χ
+                        Χώρος για εφαρμογή που θα ανοίγει σε ξεχωριστή καρτέλα.
+                    </p>
+                </div>
+                <div class="portfolio-card rounded-2xl p-6 border-dashed">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-mono text-neutral-300">Project #2</span>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full bg-neutral-900/90 border border-white/15 text-neutral-300" data-i18n="proj_badge_dev">Υπό Ανάπτυξη</span>
+                    </div>
+                    <h4 class="text-lg font-semibold text-white" data-i18n="proj_next_title">Επόμενο Εργαλείο / Project</h4>
+                    <p class="text-sm text-neutral-300 mt-2" data-i18n="proj2_desc">
+                        Χώρος για μελλοντική εφαρμογή, case study ή παρουσίαση έργου.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 5: ΑΡΧΕΙΑ (FILES)                                   -->
+        <!-- ======================================================= -->
+        <section id="tab-files" class="tab-panel">
+            <div class="pb-8 border-b border-white/15 mb-10">
+                <div class="text-xs font-mono text-neutral-400 uppercase tracking-widest mb-2">Documents & Assets</div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="files_title">Αρχεία & Λήψεις</h2>
+                <p class="text-sm text-neutral-300 mt-2 max-w-2xl" data-i18n="files_subtitle">
+                    Οργανωμένο αποθετήριο με το βιογραφικό μου, εργαλεία και παρουσιάσεις διαθέσιμα για προεπισκόπηση ή λήψη.
+                </p>
+            </div>
+
+            <div class="portfolio-card rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[640px]">
+                        <thead>
+                            <tr class="border-b border-white/10 bg-black/40 text-[11px] uppercase tracking-wider text-neutral-300">
+                                <th class="py-4 px-6 font-medium" data-i18n="files_col_name">Όνομα Αρχείου</th>
+                                <th class="py-4 px-6 font-medium" data-i18n="files_col_type">Τύπος</th>
+                                <th class="py-4 px-6 font-medium" data-i18n="files_col_size">Μέγεθος</th>
+                                <th class="py-4 px-6 font-medium" data-i18n="files_col_date">Ημερομηνία</th>
+                                <th class="py-4 px-6 font-medium text-right" data-i18n="files_col_actions">Ενέργειες</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10 text-sm">
+                            <!-- File 1: CV PDF -->
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-neutral-900/90 border border-white/15 flex items-center justify-center text-white shrink-0">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        </div>
+                                        <span class="font-medium text-white" data-i18n="file_cv_name">Βιογραφικό_Konstantinos_Vrettos.pdf</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">PDF</td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">~240 KB</td>
+                                <td class="py-4 px-6 text-neutral-300 text-xs" data-i18n="file_cv_date">Δεκέμβριος 2026</td>
+                                <td class="py-4 px-6 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <button type="button" onclick="switchTab('cv')" class="px-3 py-1.5 rounded-lg bg-neutral-900/90 border border-white/15 text-xs text-white hover:bg-neutral-800 transition-colors" data-i18n="btn_preview">Προεπισκόπηση</button>
+                                        <button type="button" onclick="switchTab('cv'); setTimeout(() => window.print(), 300);" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors" data-i18n="btn_download_pdf">Λήψη PDF</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- File 2: Logo 1 (last logotype_2.jpg) -->
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-black border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                                            <img src="last logotype_2.jpg" alt="Virtual RealET Logo Dark" class="w-full h-full object-contain">
+                                        </div>
+                                        <span class="font-medium text-white" data-i18n="file_logo1_name">Virtual RealET — Logo (Black)</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">JPG</td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">Image</td>
+                                <td class="py-4 px-6 text-neutral-300 text-xs" data-i18n="file_logo_date">Διαθέσιμο</td>
+                                <td class="py-4 px-6 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <a href="last logotype_2.jpg" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-neutral-900/90 border border-white/15 text-xs text-white hover:bg-neutral-800 transition-colors" data-i18n="btn_preview">Προεπισκόπηση</a>
+                                        <a href="last logotype_2.jpg" download="Virtual_RealET_Logo_Black.jpg" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors" data-i18n="btn_download">Λήψη</a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- File 3: Logo 2 (saasas_3.png) -->
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-6">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-9 h-9 rounded-lg bg-[#1e1e1e] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                                            <img src="saasas_3.png" alt="Virtual RealET Logo Shadow" class="w-full h-full object-contain">
+                                        </div>
+                                        <span class="font-medium text-white" data-i18n="file_logo2_name">Virtual RealET — Logo (Shadow)</span>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">PNG</td>
+                                <td class="py-4 px-6 text-neutral-300 font-mono text-xs">Image</td>
+                                <td class="py-4 px-6 text-neutral-300 text-xs" data-i18n="file_logo_date">Διαθέσιμο</td>
+                                <td class="py-4 px-6 text-right">
+                                    <div class="inline-flex items-center gap-2">
+                                        <a href="saasas_3.png" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-neutral-900/90 border border-white/15 text-xs text-white hover:bg-neutral-800 transition-colors" data-i18n="btn_preview">Προεπισκόπηση</a>
+                                        <a href="saasas_3.png" download="Virtual_RealET_Logo_Shadow.png" class="px-3 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors" data-i18n="btn_download">Λήψη</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-black/40 backdrop-blur-md py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+            <div data-i18n="footer_rights">© 2026 Konstantinos Vrettos. Όλα τα δικαιώματα διατηρούνται.</div>
+            <div class="flex items-center gap-5">
+                <button type="button" onclick="switchTab('home')" class="hover:text-white transition-colors" data-i18n="nav_home">Αρχική</button>
+                <button type="button" onclick="switchTab('cv')" class="hover:text-white transition-colors" data-i18n="nav_cv">Βιογραφικό</button>
+                <button type="button" onclick="switchTab('projects')" class="hover:text-white transition-colors" data-i18n="nav_projects">Projects</button>
+                <a href="https://www.linkedin.com/in/konstantinos-vrettos-525702191/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        const FLAG_GR = `<svg viewBox="0 0 27 18" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="27" height="18" fill="#0D5EAF"/><rect y="2" width="27" height="2" fill="#fff"/><rect y="6" width="27" height="2" fill="#fff"/><rect y="10" width="27" height="2" fill="#fff"/><rect y="14" width="27" height="2" fill="#fff"/><rect width="10" height="10" fill="#0D5EAF"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/></svg>`;
+        const FLAG_UK = `<svg viewBox="0 0 60 30" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>`;
+
+        const translations = {
+            el: {
+                page_title: "Konstantinos Vrettos | Προσωπικό Βιογραφικό & Portfolio",
+                nav_home: "Αρχική",
+                nav_cv: "Βιογραφικό",
+                nav_companies: "Εταιρείες & Συνεργασίες",
+                nav_projects: "Projects",
+                nav_files: "Αρχεία",
+
+                hero_badge: "Ανοιχτός σε συνεργασίες & νέες προκλήσεις",
+                hero_subtitle: "Sales & Training Specialist με πάνω από 8 χρόνια εμπειρίας στους κλάδους των τηλεπικοινωνιών και της ενέργειας. Έχω ηγηθεί εκπαιδευτικών πρωτοβουλιών, έχω καθοδηγήσει νέα ταλέντα και έχω διαχειριστεί ομάδες υψηλών αποδόσεων σε απαιτητικά περιβάλλοντα. Φέρνω ισχυρές δεξιότητες επικοινωνίας, ενσυναίσθησης και ηγεσίας σε ρόλους εξυπηρέτησης πελατών, πωλήσεων και υποστήριξης ποιότητας.",
+                btn_view_cv: "Δες το Βιογραφικό",
+
+                stat_years: "Χρόνια Εμπειρίας",
+                stat_companies: "Εταιρείες & Συνεργασίες",
+                stat_wpm: "WPM Ταχύτητα Πληκτρολόγησης",
+
+                preview_projects_title: "Projects & Εφαρμογές",
+                preview_projects_desc: "Προσωπικές εφαρμογές και ψηφιακά εργαλεία σχεδιασμένα για πρακτική χρήση.",
+                preview_companies_title: "Εταιρείες & Συνεργασίες",
+                preview_companies_desc: "Δείτε την πορεία μου σε εταιρείες τηλεπικοινωνιών, ενέργειας και λιανικής.",
+                preview_files_title: "Αρχεία & Λήψεις",
+                preview_files_desc: "Πρόσβαση στο βιογραφικό (PDF), παρουσιάσεις και έγγραφα.",
+
+                cv_title: "Βιογραφικό Σημείωμα",
+                cv_subtitle: "Συνοπτική παρουσίαση της επαγγελματικής μου εμπειρίας, της εκπαίδευσης και των δεξιοτήτων μου.",
+                btn_print_cv: "Εκτύπωση / Λήψη Βιογραφικού (PDF)",
+                cv_exp_heading: "Επαγγελματική Εμπειρία",
+                cv_edu_heading: "Εκπαίδευση",
+                cv_contact_heading: "Επικοινωνία",
+                cv_location: "Ερέτρια, Εύβοια / Αθήνα",
+                cv_skills_heading: "Δεξιότητες",
+                cv_langs_heading: "Γλώσσες",
+                cv_interests_heading: "Ενδιαφέροντα",
+
+                exp1_date: "Ιαν 2026 – Σήμερα",
+                exp1_company: "Delta Communications • Remote, Ελλάδα",
+                exp1_b1: "Διαχείριση εταιρικών λογαριασμών (B2B) και συμβουλευτική επιχειρήσεων σε συμβόλαια ενέργειας.",
+                exp1_b2: "Τροποποιήσεις συμβολαίων, καταχώρηση δεδομένων και υποστήριξη πελατών τηλεφωνικά και ψηφιακά.",
+                exp1_b3: "Συντονισμός καθημερινών back-office εργασιών για την ομαλή ένταξη (onboarding) νέων επιχειρήσεων.",
+
+                exp2_date: "Ιαν 2022 – Δεκ 2022",
+                exp2_company: "Watt & Volt S.A. • Μαρούσι, Αθήνα",
+                exp2_b1: "Εκπαίδευση onboarding και soft skills σε νέους συνεργάτες (2+ τμήματα τον μήνα).",
+                exp2_b2: "Whisper coaching και ατομικές συναντήσεις (1:1) για υποστήριξη και παρακίνηση των agents.",
+                exp2_b3: "Εβδομαδιαία αξιολόγηση απόδοσης παλαιών και νέων συνεργατών με πρακτικό feedback.",
+
+                exp3_date: "Ιουλ 2021 – Δεκ 2021",
+                exp3_company: "Volterra S.A. • Μαρούσι, Αθήνα",
+                exp3_b1: "Διαχείριση εισερχόμενων και εξερχόμενων κλήσεων εξυπηρέτησης πελατών.",
+                exp3_b2: "Καταχώρηση νέων συμβολαίων, ticketing και διαχείριση ηλεκτρονικής αλληλογραφίας (emails).",
+
+                exp4_date: "Μαρ 2020 – Σεπ 2020",
+                exp4_company: "Wind Telecom (μέσω Mediatel) • Αθήνα",
+                exp4_b1: "Τεχνική υποστήριξη 1ου επιπέδου για οικιακούς και επαγγελματικούς πελάτες.",
+                exp4_b2: "Προαγωγή σε Tech Coach (06/2020) και στη συνέχεια σε Team Leader (07-09/2020), επιβλέποντας το 40% του δυναμικού που εργαζόταν εξ αποστάσεως.",
+
+                exp5_date: "Μαι 2017 – Μαρ 2020",
+                exp5_company: "Forthnet - Nova (μέσω Mediatel) • Αθήνα",
+                exp5_b1: "Επίτευξη σταθερών στόχων πωλήσεων και επανειλημμένα sales bonuses.",
+                exp5_b2: "Εξέλιξη σε Sales Coach (2018) και Sub-Trainer (2019–2020), αναλαμβάνοντας την εκπαίδευση και καθοδήγηση νέων ομάδων.",
+
+                edu_title: "Φυσικοθεραπεία (Μη ολοκληρωμένες σπουδές)",
+                edu_school: "A.M.C. - Μητροπολιτικό Κολλέγιο (σε συνεργασία με το Queen Margaret University, UK)",
+                edu_courses: "Σχετικά μαθήματα: Διαχείριση Άγχους, Ψυχολογικές Διαστάσεις του Πόνου, Επικοινωνία με Ασθενείς.",
+
+                skill_1: "B2B / B2C Πωλήσεις",
+                skill_2: "Εκπαίδευση & Onboarding",
+                skill_3: "Team Coaching",
+                skill_4: "Αξιολόγηση Απόδοσης",
+                skill_6: "Εξυπηρέτηση Πελατών",
+                skill_7: "Επίλυση Συγκρούσεων",
+                skill_8: "Συναισθηματική Νοημοσύνη",
+                skill_9: "Πληκτρολόγηση: 76 WPM",
+
+                lang_el_name: "Ελληνικά",
+                lang_el_level: "Μητρική",
+                lang_en_name: "Αγγλικά",
+                lang_en_level: "Άριστα (C1)",
+
+                int_1: "Ανάγνωση",
+                int_2: "Συγγραφή",
+                int_3: "Μουσική",
+                int_4: "Ταξίδια",
+                int_5: "Φωτογραφία",
+                int_6: "Μαγειρική",
+
+                comp_title: "Εταιρείες & Συνεργασίες",
+                comp_subtitle: "Εταιρείες στους κλάδους των τηλεπικοινωνιών, της ενέργειας και της λιανικής στις οποίες έχω εργαστεί και συνεισφέρει.",
+                comp1_date: "2026 – Σήμερα",
+                label_collab: "Συνεργασία",
+                comp1_desc: "Συμβουλευτική επιχειρήσεων σε θέματα ενέργειας, διαχείριση συμβολαίων και συντονισμός back-office διαδικασιών σε εξ αποστάσεως περιβάλλον.",
+                comp2_role: "Εξυπηρέτηση & Διαχείριση Πελατών",
+                comp2_desc: "Υπηρεσίες contact center, υποστήριξη πελατών και διαχείριση έργων εξ αποστάσεως επικοινωνίας.",
+                comp3_desc: "Εκπαίδευση νέων τμημάτων πωλήσεων, καθοδήγηση (whispering) και εβδομαδιαία αξιολόγηση ποιότητας και απόδοσης.",
+                comp4_desc: "Εξυπηρέτηση πελατών στον κλάδο της ενέργειας, διαχείριση νέων συμβολαίων, ticketing και γραπτή επικοινωνία.",
+                comp5_desc: "Τεχνική υποστήριξη 1ου επιπέδου και ταχεία εξέλιξη σε θέση Team Leader με ευθύνη το 40% της εξ αποστάσεως ομάδας.",
+                comp6_desc: "Πωλήσεις υπηρεσιών τηλεφωνίας, internet και συνδρομητικής τηλεόρασης, coaching νέων συναδέλφων και διεξαγωγή εκπαιδεύσεων.",
+                comp7_role: "Τηλεπικοινωνίες & Τεχνολογία",
+                comp7_desc: "Εξυπηρέτηση πελατών, πωλήσεις προϊόντων τεχνολογίας και υπηρεσιών τηλεπικοινωνιών σε κατάστημα λιανικής.",
+                comp8_role: "Τηλεπικοινωνίες & Λιανική",
+                comp8_desc: "Εξυπηρέτηση συνδρομητών, προώθηση προγραμμάτων κινητής, σταθερής τηλεφωνίας, internet και συνδρομητικής τηλεόρασης.",
+                comp9_role: "Εξυπηρέτηση & Τεχνική Υποστήριξη",
+                comp9_desc: "Καθημερινή εξυπηρέτηση πελατών, διαχείριση σταθμών εργασίας και υποστήριξη λειτουργίας καταστήματος.",
+
+                proj_title: "Projects & Εφαρμογές",
+                proj_subtitle: "Προσωπικές εφαρμογές και ψηφιακά εργαλεία σχεδιασμένα για πρακτική καθημερινή χρήση.",
+                proj_badge_soon: "Σύντομα",
+                proj_badge_dev: "Υπό Ανάπτυξη",
+                proj_next_title: "Επόμενο Εργαλείο / Project",
+                proj1_desc: "Χώρος για εφαρμογή που θα ανοίγει σε ξεχωριστή καρτέλα.",
+                proj2_desc: "Χώρος για μελλοντική εφαρμογή, case study ή παρουσίαση έργου.",
+
+                files_title: "Αρχεία & Λήψεις",
+                files_subtitle: "Οργανωμένο αποθετήριο με το βιογραφικό μου, εργαλεία και παρουσιάσεις διαθέσιμα για προεπισκόπηση ή λήψη.",
+                files_col_name: "Όνομα Αρχείου",
+                files_col_type: "Τύπος",
+                files_col_size: "Μέγεθος",
+                files_col_date: "Ημερομηνία",
+                files_col_actions: "Ενέργειες",
+                file_cv_name: "Βιογραφικό_Konstantinos_Vrettos.pdf",
+                file_cv_date: "Δεκέμβριος 2026",
+                file_logo1_name: "Virtual RealET — Λογότυπο (Black)",
+                file_logo2_name: "Virtual RealET — Λογότυπο (Shadow)",
+                file_logo_date: "Διαθέσιμο",
+                btn_preview: "Προεπισκόπηση",
+                btn_download_pdf: "Λήψη PDF",
+                btn_download: "Λήψη",
+
+                footer_rights: "© 2026 Konstantinos Vrettos. Όλα τα δικαιώματα διατηρούνται."
+            },
+            en: {
+                page_title: "Konstantinos Vrettos | Personal CV & Portfolio",
+                nav_home: "Home",
+                nav_cv: "CV",
+                nav_companies: "Companies",
+                nav_projects: "Projects",
+                nav_files: "Files",
+
+                hero_badge: "Open to collaborations & new opportunities",
+                hero_subtitle: "Sales & Training Specialist with over 8 years of experience in telecom and energy sectors. I’ve led training initiatives, coached new talent, and managed high-performing teams in fast-paced environments. I bring strong communication, empathy, and leadership skills to roles in customer care, sales, and quality support.",
+                btn_view_cv: "View CV",
+
+                stat_years: "Years of Experience",
+                stat_companies: "Companies & Collaborations",
+                stat_wpm: "WPM Typing Speed",
+
+                preview_projects_title: "Projects & Apps",
+                preview_projects_desc: "Personal applications and digital tools built for practical everyday use.",
+                preview_companies_title: "Companies & Collaborations",
+                preview_companies_desc: "Explore my background across telecommunications, energy, and retail.",
+                preview_files_title: "Files & Downloads",
+                preview_files_desc: "Access my CV (PDF), presentations, and downloadable documents.",
+
+                cv_title: "Curriculum Vitae",
+                cv_subtitle: "An overview of my professional experience, education, and core skills.",
+                btn_print_cv: "Print / Download CV (PDF)",
+                cv_exp_heading: "Work Experience",
+                cv_edu_heading: "Education",
+                cv_contact_heading: "Contact",
+                cv_location: "Eretria, Evia / Athens, Greece",
+                cv_skills_heading: "Skills",
+                cv_langs_heading: "Languages",
+                cv_interests_heading: "Interests",
+
+                exp1_date: "Jan 2026 – Present",
+                exp1_company: "Delta Communications • Remote, Greece",
+                exp1_b1: "B2B corporate account management and energy contract consulting for businesses.",
+                exp1_b2: "Contract modifications, data entry, and client support via phone and digital channels.",
+                exp1_b3: "Coordinating daily back-office workflows for smooth onboarding of new business clients.",
+
+                exp2_date: "Jan 2022 – Dec 2022",
+                exp2_company: "Watt & Volt S.A. • Marousi, Athens",
+                exp2_b1: "Onboarding and soft-skills training for new hires (2+ classes per month).",
+                exp2_b2: "Whisper coaching and 1:1 sessions to support and motivate sales agents.",
+                exp2_b3: "Weekly performance evaluations for new and tenured agents with actionable feedback.",
+
+                exp3_date: "Jul 2021 – Dec 2021",
+                exp3_company: "Volterra S.A. • Marousi, Athens",
+                exp3_b1: "Handling inbound and outbound customer support calls.",
+                exp3_b2: "New contract registration, ticketing, and email correspondence management.",
+
+                exp4_date: "Mar 2020 – Sep 2020",
+                exp4_company: "Wind Telecom (via Mediatel) • Athens",
+                exp4_b1: "1st-level technical support for residential and business customers.",
+                exp4_b2: "Promoted to Tech Coach (06/2020) and Team Leader (07–09/2020), supervising 40% of the remote workforce.",
+
+                exp5_date: "May 2017 – Mar 2020",
+                exp5_company: "Forthnet - Nova (via Mediatel) • Athens",
+                exp5_b1: "Consistent achievement of sales targets and repeated sales bonuses.",
+                exp5_b2: "Progressed to Sales Coach (2018) and Sub-Trainer (2019–2020), training and mentoring new teams.",
+
+                edu_title: "Physiotherapy (Incomplete Studies)",
+                edu_school: "A.M.C. - Metropolitan College (in collaboration with Queen Margaret University, UK)",
+                edu_courses: "Relevant coursework: Stress Management, Psychological Dimensions of Pain, Patient Communication.",
+
+                skill_1: "B2B / B2C Sales",
+                skill_2: "Training & Onboarding",
+                skill_3: "Team Coaching",
+                skill_4: "Performance Evaluation",
+                skill_6: "Customer Care",
+                skill_7: "Conflict Resolution",
+                skill_8: "Emotional Intelligence",
+                skill_9: "Typing Speed: 76 WPM",
+
+                lang_el_name: "Greek",
+                lang_el_level: "Native",
+                lang_en_name: "English",
+                lang_en_level: "Fluent (C1)",
+
+                int_1: "Reading",
+                int_2: "Writing",
+                int_3: "Music",
+                int_4: "Traveling",
+                int_5: "Photography",
+                int_6: "Cooking",
+
+                comp_title: "Companies & Collaborations",
+                comp_subtitle: "Organizations across telecommunications, energy, and retail where I have worked and contributed.",
+                comp1_date: "2026 – Present",
+                label_collab: "Collaboration",
+                comp1_desc: "B2B energy consulting, contract management, and back-office coordination in a remote environment.",
+                comp2_role: "Customer Care & Management",
+                comp2_desc: "Contact center services, customer support, and remote communication project handling.",
+                comp3_desc: "Training new sales classes, live whisper coaching, and weekly quality & performance evaluations.",
+                comp4_desc: "Customer support in the energy sector, new contract registration, ticketing, and written correspondence.",
+                comp5_desc: "1st-level technical support and fast progression to Team Leader overseeing 40% of the remote team.",
+                comp6_desc: "Sales of telephony, internet, and pay-TV services, peer coaching, and onboarding training.",
+                comp7_role: "Telecom & Technology",
+                comp7_desc: "Customer service, tech product sales, and telecom plans in a retail store environment.",
+                comp8_role: "Telecom & Retail",
+                comp8_desc: "Subscriber support and promotion of mobile, landline, internet, and pay-TV plans.",
+                comp9_role: "Customer Care & Tech Support",
+                comp9_desc: "Daily customer assistance, workstation management, and store operations support.",
+
+                proj_title: "Projects & Apps",
+                proj_subtitle: "Personal applications and digital tools built for practical everyday use.",
+                proj_badge_soon: "Coming Soon",
+                proj_badge_dev: "In Development",
+                proj_next_title: "Upcoming Tool / Project",
+                proj1_desc: "Reserved space for an app that opens in a separate tab.",
+                proj2_desc: "Reserved space for a future application, case study, or project showcase.",
+
+                files_title: "Files & Downloads",
+                files_subtitle: "Organized repository containing my CV, tools, and presentations ready to preview or download.",
+                files_col_name: "File Name",
+                files_col_type: "Type",
+                files_col_size: "Size",
+                files_col_date: "Date",
+                files_col_actions: "Actions",
+                file_cv_name: "CV_Konstantinos_Vrettos.pdf",
+                file_cv_date: "December 2026",
+                file_logo1_name: "Virtual RealET — Logo (Black)",
+                file_logo2_name: "Virtual RealET — Logo (Shadow)",
+                file_logo_date: "Available",
+                btn_preview: "Preview",
+                btn_download_pdf: "Download PDF",
+                btn_download: "Download",
+
+                footer_rights: "© 2026 Konstantinos Vrettos. All rights reserved."
+            }
+        };
+
+        let currentLang = 'el';
+        try {
+            currentLang = localStorage.getItem('kv_lang') || 'el';
+        } catch (e) {
+            currentLang = 'el';
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            try {
+                localStorage.setItem('kv_lang', lang);
+            } catch (e) {}
+            document.documentElement.lang = lang;
+
+            const dict = translations[lang] || translations.el;
+            if (dict.page_title) {
+                document.title = dict.page_title;
+            }
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            const nextFlag = lang === 'el' ? FLAG_UK : FLAG_GR;
+            const nextCode = lang === 'el' ? 'EN' : 'EL';
+
+            const flagDesktop = document.getElementById('lang-flag-desktop');
+            const codeDesktop = document.getElementById('lang-code-desktop');
+            const flagMobile = document.getElementById('lang-flag-mobile');
+            const codeMobile = document.getElementById('lang-code-mobile');
+
+            if (flagDesktop) flagDesktop.innerHTML = nextFlag;
+            if (codeDesktop) codeDesktop.textContent = nextCode;
+            if (flagMobile) flagMobile.innerHTML = nextFlag;
+            if (codeMobile) codeMobile.textContent = nextCode;
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'el' ? 'en' : 'el');
+        }
+
+        function switchTab(tabId, closeMobile = false) {
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            const activePanel = document.getElementById(`tab-${tabId}`);
+            if (activePanel) {
+                activePanel.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+
+            document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-white bg-neutral-800/70';
+                } else {
+                    btn.className = 'mobile-nav-tab w-full text-left px-4 py-3 rounded-xl text-sm font-medium text-neutral-400 hover:text-white hover:bg-neutral-800/40';
+                }
+            });
+
+            if (closeMobile) {
+                const menu = document.getElementById('mobile-menu');
+                if (menu) menu.classList.add('hidden');
+                const openIcon = document.getElementById('menu-icon-open');
+                const closeIcon = document.getElementById('menu-icon-close');
+                if (openIcon) openIcon.classList.remove('hidden');
+                if (closeIcon) closeIcon.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            requestAnimationFrame(updateScrollEffects);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (openIcon) openIcon.classList.toggle('hidden', !isHidden);
+            if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+        }
+
+        /* Smooth Scroll Transition Effects (Parallax + Scale + Blur + Fade) */
+        const bgImg = document.getElementById('ambient-bg-img');
+        const scrollTint = document.getElementById('ambient-scroll-tint');
+        const heroContent = document.getElementById('hero-content');
+        const siteHeader = document.getElementById('site-header');
+        let ticking = false;
+
+        function updateScrollEffects() {
+            const scrollY = window.scrollY || window.pageYOffset;
+            const progress = Math.min(scrollY / 600, 1);
+
+            if (bgImg) {
+                const scale = 1.04 + progress * 0.08;
+                const translateY = Math.min(scrollY * 0.14, 90);
+                const blur = progress * 6;
+                const brightness = 0.9 - progress * 0.25;
+                bgImg.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale.toFixed(3)})`;
+                bgImg.style.filter = `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`;
+            }
+
+            if (scrollTint) {
+                scrollTint.style.opacity = (progress * 0.45).toFixed(3);
+            }
+
+            if (heroContent) {
+                const heroProgress = Math.min(scrollY / 420, 1);
+                heroContent.style.opacity = (1 - heroProgress * 0.75).toFixed(3);
+                heroContent.style.transform = `translate3d(0, ${(scrollY * 0.18).toFixed(1)}px, 0)`;
+            }
+
+            if (siteHeader) {
+                siteHeader.classList.toggle('scrolled', scrollY > 24);
+            }
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollEffects);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        /* Scroll Reveal Observer */
+        function initScrollReveal() {
+            const revealEls = document.querySelectorAll('.scroll-reveal');
+            if (!('IntersectionObserver' in window)) {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealEls.forEach(el => observer.observe(el));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (e) {}
+            applyLanguage(currentLang);
+            initScrollReveal();
+            updateScrollEffects();
+        });
+    </script>
+</body>
+</html>
+```[cite: 2]
